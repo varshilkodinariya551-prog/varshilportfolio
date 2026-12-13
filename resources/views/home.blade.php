@@ -27,7 +27,7 @@
     {{-- HERO --}}
     <section class="hero">
         <div class="wrap hero-grid">
-            <div>
+            <div class="hero-copy">
                 @if($p['available'])
                     <span class="pill"><span class="dot"></span>{{ $p['availability_text'] }}</span>
                 @endif
@@ -41,13 +41,6 @@
                     @endif
                 </div>
                 <p class="muted small">{{ $p['location'] }}</p>
-            </div>
-            <div class="hero-photo">
-                <div class="photo-frame">
-                    <img src="{{ asset($p['photo']) }}" alt="Portrait of {{ $p['name'] }}" width="840" height="1067" fetchpriority="high">
-                </div>
-                <div class="float-chip chip-a">@include('partials.icon', ['name' => 'server']) Laravel · PHP</div>
-                <div class="float-chip chip-b">@include('partials.icon', ['name' => 'phone']) React Native · iOS &amp; Android</div>
             </div>
         </div>
         <div class="wrap stats">
