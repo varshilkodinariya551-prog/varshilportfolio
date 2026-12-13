@@ -45,4 +45,30 @@
     } else {
         items.forEach(function (el) { el.classList.add('in'); });
     }
+
+    // Static-site contact form: submit to FormSubmit in the background.
+    // Without JS the form still posts normally and FormSubmit redirects back.
+    const form = document.getElementById('contact-form');
+    if (form && form.dataset.ajax && window.fetch) {
+        const ok = form.querySelector('[data-form-ok]');
+        const err = form.querySelector('[data-form-err]');
+        const submit = form.querySelector('[type=submit]');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!form.reportValidity()) return;
+            ok.hidden = true; err.hidden = true; submit.disabled = true;
+            fetch(form.dataset.ajax, {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: new FormData(form),
+            })
+                .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
+                .then(function (d) {
+                    if (String(d.success) !== 'true') throw d;
+                    form.reset(); ok.hidden = false;
+                })
+                .catch(function () { err.hidden = false; })
+                .finally(function () { submit.disabled = false; });
+        });
+    }
 })();

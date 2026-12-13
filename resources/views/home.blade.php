@@ -185,6 +185,18 @@
                 </ul>
             </div>
 
+            @php($static = $static ?? false)
+            @if($static)
+            {{-- Static build (GitHub Pages): no PHP, so the form posts to FormSubmit, which emails it. --}}
+            <form class="card form" id="contact-form" method="POST" action="https://formsubmit.co/{{ $p['email'] }}" data-ajax="https://formsubmit.co/ajax/{{ $p['email'] }}">
+                <div class="alert ok" data-form-ok hidden>@include('partials.icon', ['name' => 'check']) Thanks! Your message was sent. I'll get back to you soon.</div>
+                <div class="alert err" data-form-err hidden>Sorry, something went wrong. Please email me directly at {{ $p['email'] }}.</div>
+                <input type="hidden" name="_subject" value="Portfolio enquiry">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" value="{{ url('/') }}/#contact">
+                <div class="hp" aria-hidden="true"><label>Website <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+            @else
             <form class="card form" method="POST" action="{{ route('contact') }}" novalidate>
                 @csrf
                 @if(session('sent'))
@@ -195,6 +207,7 @@
                 @endif
 
                 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            @endif
 
                 <div class="row">
                     <label>Your name

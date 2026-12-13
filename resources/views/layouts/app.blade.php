@@ -22,6 +22,6 @@
 </head>
 <body>
     @yield('content')
-    <script src="{{ asset('js/site.js') }}?v=1" defer></script>
+    <script src="{{ asset('js/site.js') }}?v=2" defer></script>
 </body>
 </html>
